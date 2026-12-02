@@ -994,6 +994,20 @@ class Rational_Test < Test::Unit::TestCase
     end
   end
 
+  def test_rationalize_interval_including_zero
+    assert_equal(Rational(0), 3.14.rationalize(100))
+    assert_equal(Rational(0), -3.14.rationalize(100))
+    assert_equal(Rational(0), 3.14.rationalize(10))
+    assert_equal(Rational(0), 0.0.rationalize(1))
+    assert_equal(Rational(0), 1e-300.rationalize(1))
+    assert_equal(Rational(0), Rational(314, 100).rationalize(100))
+    assert_equal(Rational(0), Rational(-314, 100).rationalize(Rational(100)))
+    assert_equal(Rational(0), Rational(0).rationalize(1))
+    assert_equal(Rational(0), Rational(1, 3).rationalize(1.0))
+    assert_equal(Rational(3), 3.14.rationalize(1))
+    assert_equal(Rational(1), 3.14.rationalize(3))
+  end
+
   def test_gcdlcm
     assert_equal(7, 91.gcd(-49))
     assert_equal(5, 5.gcd(0))

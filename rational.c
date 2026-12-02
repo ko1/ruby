@@ -1720,6 +1720,13 @@ nurat_rationalize_internal(VALUE a, VALUE b, VALUE *p, VALUE *q)
 {
     VALUE c, k, t, p0, p1, p2, q0, q1, q2;
 
+    /* The loop below assumes 0 <= a; 0 is the simplest when a < 0 < b */
+    if (f_lt_p(a, ZERO) && f_lt_p(ZERO, b)) {
+        *p = ZERO;
+        *q = ONE;
+        return;
+    }
+
     p0 = ZERO;
     p1 = ONE;
     q0 = ONE;
